@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#df0010">
+<meta name="description" content="Bradesco. Estudo independente de uma conta digital mobile com visual em vermelho e branco.">
+<title>Bradesco · Estudo de UX</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<script>
+try {
+  if (localStorage.getItem("conta-em-vermelho-theme") === "dark") document.documentElement.dataset.theme = "dark";
+} catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+<script src="support.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-7h6v7"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7m19 6h-5a2 2 0 0 0 0 4h5"/><path d="M17 15h.01"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 19h16M6 15v-4m6 4V8m6 7V4"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h3"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M7 9h10M7 13h6"/></symbol>
+<symbol id="bea-assistant" viewBox="0 0 24 24"><path d="M5 12V9a7 7 0 0 1 14 0v7a3 3 0 0 1-3 3h-2M5 10H4a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1m14-5h1a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-1M8 10v2a4 4 0 0 0 8 0v-2m-8 0c2 0 4-1 5-3 1 2 2 3 3 3M5 22c1-2.5 3-4 7-4s6 1.5 7 4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15a8.5 8.5 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="hide" viewBox="0 0 24 24"><path d="m3 3 18 18M10 6a12 12 0 0 1 2-.2c6 0 10 6.2 10 6.2a17 17 0 0 1-3 3.4m-3 2A11 11 0 0 1 12 18c-6 0-10-6-10-6a17 17 0 0 1 4-4"/></symbol>
+<symbol id="pix" viewBox="0 0 24 24"><path d="M3 10.2 10.2 3a2.6 2.6 0 0 1 3.6 0l7.2 7.2a2.6 2.6 0 0 1 0 3.6L13.8 21a2.6 2.6 0 0 1-3.6 0L3 13.8a2.6 2.6 0 0 1 0-3.6Z"/><path d="M4.5 9.4h2l4.2 4.2a1.8 1.8 0 0 0 2.6 0l4.2-4.2h2m-15 5.2h2l2-2m11 2h-2l-2-2"/></symbol>
+<symbol id="barcode" viewBox="0 0 24 24"><path d="M4 5v14m4-14v14m4-14v14m4-14v14m4-14v14"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 15H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5m-5 8v-6m-3 3 3-3 3 3"/><circle cx="11" cy="10" r="1.7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="13" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V9"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 15H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5m-5 2v6m-3-3 3 3 3-3"/><circle cx="11" cy="10" r="1.7"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0v4l2 4H4l2-4zm4 11h4"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 12H3zm4 0V6a4 4 0 0 1 8 0v2"/></symbol>
+<symbol id="coffee" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 0h2a2.5 2.5 0 0 1 0 5h-2M3 21h17M8 3v2m5-2v2"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path d="M18 6 6 18m0-9v9h9"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6m-9 0h9v9"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#inicio" aria-label="Bradesco, início"><span class="brand-icon"><img class="brand-mark" src="brand-flame.svg" alt=""></span><strong>Bradesco</strong></a>
+  <nav class="desktop-nav" aria-label="Navegação principal">
+    <a href="#inicio" data-page="inicio"><svg class="icon"><use href="#home"/></svg>Início</a>
+    <a href="#conta" data-page="conta"><svg class="icon"><use href="#wallet"/></svg>Conta</a>
+    <a href="#cartoes" data-page="cartoes"><svg class="icon"><use href="#card"/></svg>Cartões</a>
+    <a href="#ajuda" data-page="ajuda"><svg class="icon"><use href="#help"/></svg>Suporte</a>
+  </nav>
+  <div class="sidebar-footer"><span>Estudo de UX</span><small>Protótipo independente</small></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <a class="brand mobile-brand" href="#inicio" aria-label="Bradesco, início"><span class="brand-icon"><img class="brand-mark" src="brand-flame.svg" alt=""></span><strong>Bradesco</strong></a>
+  <span class="breadcrumb">Minha conta</span>
+  <div class="header-controls"><button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Modo escuro" aria-pressed="false" title="Modo escuro"><svg class="icon theme-moon" aria-hidden="true"><use href="#moon"/></svg><svg class="icon theme-sun" aria-hidden="true"><use href="#sun"/></svg></button><button class="icon-button notification" type="button" data-dialog="notificacoes" aria-label="Notificações"><svg class="icon"><use href="#bell"/></svg><span></span></button><button type="button" class="avatar" data-dialog="perfil" aria-label="Perfil de Marina">MS</button></div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="footer">Estudo independente <span aria-hidden="true">·</span> Dados e operações simulados</footer>
+</div>
+<nav class="mobile-nav" aria-label="Navegação principal">
+  <a href="#inicio" data-page="inicio"><svg class="icon"><use href="#home"/></svg>Início</a>
+  <a href="#conta" data-page="conta"><svg class="icon"><use href="#wallet"/></svg>Conta</a>
+  <a href="#cartoes" data-page="cartoes"><svg class="icon"><use href="#card"/></svg>Cartões</a>
+  <a href="#ajuda" data-page="ajuda"><svg class="icon"><use href="#help"/></svg>Suporte</a>
+</nav>
+</div>
+<dialog id="sheet" aria-labelledby="dialog-title">
+  <div class="dialog-head"><div class="dialog-heading"><span class="bea-identity" aria-hidden="true"><svg class="icon"><use href="#bea-assistant"/></svg></span><h2 id="dialog-title" tabindex="-1"></h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Fechar"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>
